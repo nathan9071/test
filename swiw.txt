@@ -1,3 +1,16 @@
+
+I'm doing a timed database test. MySQL 8 with the classicmodels database, and MongoDB with sample_mflix.movies (VS Code playground, mongosh syntax).
+The data is intentionally dirty: NULLs, inconsistent text (case, extra spaces), numbers/dates stored as text, and in Mongo mixed types (e.g. year sometimes a string, imdb.rating sometimes "").
+For every question I send:
+1. Give the final query only, no explanation.
+2. Put /* NS */ right after SELECT in SQL, and // NS as the first line in Mongo.
+3. Give 2 check queries that verify the answer a DIFFERENT way (counts, DISTINCT values, IS NULL / $type checks).
+4. List any assumptions you made about the data in one line.
+Don't modify any data: no UPDATE/DELETE/INSERT, no $out/$merge.
+
+
+
+
 Database schemas (use these exact names):
 
 MySQL classicmodels:
@@ -12,3 +25,15 @@ payments(customerNumber, checkNumber, paymentDate, amount)
 
 MongoDB sample_mflix.movies fields:
 title, year, runtime, genres[], cast[], directors[], writers[], countries[], languages[], rated, type, released (Date), plot, imdb.rating, imdb.votes, imdb.id, tomatoes.viewer.rating, awards.wins, awards.nominations, num_mflix_comments
+
+
+
+
+--- BUG HUNT (paste with a given query) ---
+This query runs but returns the wrong result for the question below. List every way it could be wrong (join type, NULLs, NOT IN, grouping, duplicates from joins, string vs number types, sort/limit ties, boundaries), then give the corrected query and one sentence describing the change.
+
+Question:
+Query:
+
+
+
