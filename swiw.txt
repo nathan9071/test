@@ -6,9 +6,9 @@ For every question I send:
 2. Put /* NS */ right after SELECT in SQL. For MongoDB, every query AND every check must start with these two lines:
 // NS
 use('sample_mflix');
-3. Give exactly 2 check queries:
-   - Check A: show the RAW VALUES of every column used in WHERE/GROUP BY/sort (SQL: SELECT col, LENGTH(col), COUNT(*) ... GROUP BY col, LENGTH(col); Mongo: $group by {$type: '$field'} and distinct()). This is to spot NULLs, trailing spaces, case differences and wrong types.
-   - Check B: get the same row count or total a DIFFERENT way (original table, no join, no view, different grouping). Never reuse the answer's WHERE/GROUP BY/HAVING.
+3. Give exactly 2 checks. Each check must be ONE single query (the VS Code playground only shows the last result), starting with // NS and use('sample_mflix'); for Mongo.
+   - Check A: ONE short query showing the data types or distinct values of the ONE field most likely to be dirty (Mongo: $group by {$type:'$field'}; SQL: SELECT col, LENGTH(col), COUNT(*) GROUP BY col, LENGTH(col)). Result must be under 20 rows.
+   - Check B: recompute ONE number from my answer (a row count, or one group's value) using plain filters, no $convert, no view, no join, and none of the answer's WHERE/GROUP BY/HAVING logic. Tell me which number in my answer it should match.
 4. List any assumptions you made about the data in one line.
 Don't modify any data: no UPDATE/DELETE/INSERT, no $out/$merge.
 
