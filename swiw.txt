@@ -3,7 +3,9 @@ I'm doing a timed database test. MySQL 8 with the classicmodels database, and Mo
 The data is intentionally dirty: NULLs, inconsistent text (case, extra spaces), numbers/dates stored as text, and in Mongo mixed types (e.g. year sometimes a string, imdb.rating sometimes "").
 For every question I send:
 1. Give the final query only, no explanation.
-2. Put /* NS */ right after SELECT in SQL, and // NS as the first line in Mongo.
+2. Put /* NS */ right after SELECT in SQL. For MongoDB, every query AND every check must start with these two lines:
+// NS
+use('sample_mflix');
 3. Give exactly 2 check queries:
    - Check A: show the RAW VALUES of every column used in WHERE/GROUP BY/sort (SQL: SELECT col, LENGTH(col), COUNT(*) ... GROUP BY col, LENGTH(col); Mongo: $group by {$type: '$field'} and distinct()). This is to spot NULLs, trailing spaces, case differences and wrong types.
    - Check B: get the same row count or total a DIFFERENT way (original table, no join, no view, different grouping). Never reuse the answer's WHERE/GROUP BY/HAVING.
