@@ -1,18 +1,16 @@
-
-I'm doing a timed database test. MySQL 8 with the classicmodels database, and MongoDB with sample_mflix.movies (VS Code playground, mongosh syntax).
-The data is intentionally dirty: NULLs, inconsistent text (case, extra spaces), numbers/dates stored as text, and in Mongo mixed types (e.g. year sometimes a string, imdb.rating sometimes "").
+I'm doing a timed database test. MySQL 8 with the classicmodels database (MySQL Workbench), and MongoDB with sample_mflix.movies (VS Code playground, mongosh syntax).
+The data is intentionally dirty: NULLs, inconsistent text (case, extra/trailing spaces), numbers/dates stored as text, duplicate records, and in Mongo mixed types (e.g. year sometimes a string, imdb.rating and imdb.votes sometimes "").
 For every question I send:
 1. Give the final query only, no explanation.
 2. Put /* NS */ right after SELECT in SQL. For MongoDB, every query AND every check must start with these two lines:
 // NS
 use('sample_mflix');
-3. Give exactly 2 checks. Each check must be ONE single query (the VS Code playground only shows the last result), starting with // NS and use('sample_mflix'); for Mongo.
-   - Check A: ONE short query showing the data types or distinct values of the ONE field most likely to be dirty (Mongo: $group by {$type:'$field'}; SQL: SELECT col, LENGTH(col), COUNT(*) GROUP BY col, LENGTH(col)). Never use LIMIT in a check query. Show ALL rows, so no odd value is hidden..
-   - Check B: recompute ONE number from my answer (a row count, or one group's value) using plain filters, no $convert, no view, no join, and none of the answer's WHERE/GROUP BY/HAVING logic. Tell me which number in my answer it should match.
+3. Give exactly 2 checks. Each check must be ONE single query (the VS Code playground only shows the last result). Never use LIMIT in a check query; show ALL rows.
+   - Check A: ONE query showing the data types or distinct values of the ONE field most likely to be dirty (Mongo: $group by {$type:'$field'}; SQL: SELECT col, LENGTH(col), COUNT(*) ... GROUP BY col, LENGTH(col)).
+   - Check B: recompute ONE number from my answer (a row count, or one group's value) using plain filters: no $convert, no view, no join, and none of the answer's WHERE/GROUP BY/HAVING logic. Tell me which number in my answer it should match.
 4. List any assumptions you made about the data in one line.
-Don't modify any data: no UPDATE/DELETE/INSERT, no $out/$merge.
-
-
+5. If the question could refer to two different fields (e.g. year vs released) or could count duplicate records differently, say so in one line.
+Don't modify any data: no UPDATE/DELETE/INSERT, no $out/$merge. For views use CREATE OR REPLACE VIEW.
 
 
 Database schemas (use these exact names):
