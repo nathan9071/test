@@ -37,5 +37,8 @@ This query runs but returns the wrong result for the question below. List every 
 Question:
 Query:
 
-
+Q[number]. My answer query returned: [paste result or screenshot, or "X rows"]
+Check A returned: [paste or screenshot]
+Check B returned: [paste or screenshot]
+Based on these, is my answer correct? If the checks show a problem the query doesn't handle (NULLs, trailing spaces, case differences, duplicates, text in number fields, missing fields), give me the fixed query and one sentence describing the change. If it's correct, say "No change needed."
 
